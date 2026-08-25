@@ -1,12 +1,12 @@
 {
   "domain": "entity_renamer",
   "name": "AI Entity Renamer",
-  "documentation": "https://github.com/terkilddk/HomeAssistant-AI-entity-renamer",
-  "issue_tracker": "https://github.com/terkilddk/HomeAssistant-AI-entity-renamer/issues",
-  "dependencies": ["http"],
   "codeowners": ["@terkilddk"],
-  "requirements": ["openai>=1.0.0"],
   "config_flow": true,
-  "version": "1.1.0",
-  "iot_class": "cloud_polling"
+  "dependencies": ["http"],
+  "documentation": "https://github.com/terkilddk/HomeAssistant-AI-entity-renamer",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/terkilddk/HomeAssistant-AI-entity-renamer/issues",
+  "requirements": ["openai>=1.0.0"],
+  "version": "1.1.0"
 }

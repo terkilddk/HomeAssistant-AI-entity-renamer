@@ -15,3 +15,6 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
+          # Not yet registered in home-assistant/brands; submit a PR there
+          # and remove this ignore to enable the brands check.
+          ignore: brands

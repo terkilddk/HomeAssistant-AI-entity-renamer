@@ -1,10 +1,9 @@
 {
   "config": {
-    "title": "AI Entity Renamer",
     "step": {
       "user": {
         "title": "Configure AI Entity Renamer",
-        "description": "Set up the AI Entity Renamer integration. Works with OpenAI or any OpenAI-compatible provider such as OpenRouter (base URL https://openrouter.ai/api/v1).",
+        "description": "Set up the AI Entity Renamer integration. Works with OpenAI or any OpenAI-compatible provider such as OpenRouter. See the README for provider setup details.",
         "data": {
           "api_key": "API Key",
           "base_url": "API Base URL (OpenAI, OpenRouter, ...)",
@@ -14,8 +13,7 @@
     },
     "error": {
       "api_key_required": "API key is required",
-      "invalid_api_key": "Invalid API key for the given base URL",
-      "openai_not_installed": "OpenAI Python package is not installed"
+      "invalid_api_key": "Invalid API key for the given base URL"
     },
     "abort": {
       "already_configured": "AI Entity Renamer is already configured"
@@ -25,7 +23,7 @@
     "step": {
       "init": {
         "title": "AI Entity Renamer Options",
-        "description": "Update your API key, provider base URL, or model. Works with OpenAI or any OpenAI-compatible provider such as OpenRouter (base URL https://openrouter.ai/api/v1).",
+        "description": "Update your API key, provider base URL, or model. Works with OpenAI or any OpenAI-compatible provider such as OpenRouter. See the README for provider setup details.",
         "data": {
           "api_key": "API Key",
           "base_url": "API Base URL (OpenAI, OpenRouter, ...)",
@@ -35,8 +33,7 @@
     },
     "error": {
       "api_key_required": "API key is required",
-      "invalid_api_key": "Invalid API key for the given base URL",
-      "openai_not_installed": "OpenAI Python package is not installed"
+      "invalid_api_key": "Invalid API key for the given base URL"
     }
   }
 }
