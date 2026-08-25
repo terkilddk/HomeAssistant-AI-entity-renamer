@@ -3,7 +3,7 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/custom-components/hacs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A custom component for Home Assistant that allows you to bulk rename entities using OpenAI suggestions.
+A custom component for Home Assistant that allows you to bulk rename entities using AI suggestions — via OpenAI, OpenRouter (Claude, Gemini, Llama, ...), or any OpenAI-compatible provider.
 
 ## Overview
 
@@ -12,7 +12,7 @@ Managing entity names in Home Assistant can become tedious as your smart home gr
 - View all entities with their area, device, name, and entity ID
 - Filter and search for specific entities
 - Select multiple entities for bulk renaming
-- Get AI-powered name suggestions from OpenAI
+- Get AI-powered name suggestions from your preferred AI provider
 - Apply suggested names individually or all at once
 
 The integration adds a dedicated sidebar icon for easy access and provides a clean, intuitive interface for managing your entity names.
@@ -21,7 +21,7 @@ The integration adds a dedicated sidebar icon for easy access and provides a cle
 
 - **Entity Browser**: View and filter all entities in your Home Assistant instance
 - **Bulk Selection**: Select multiple entities for batch operations
-- **AI Suggestions**: Get intelligent naming suggestions from OpenAI
+- **AI Suggestions**: Get intelligent naming suggestions from OpenAI, OpenRouter, or any OpenAI-compatible provider
 - **Bulk Apply**: Apply all suggestions at once or selectively choose which to apply
 - **Sidebar Integration**: Access via a dedicated sidebar icon
 - **Service API**: Programmatically rename entities via service calls
@@ -51,7 +51,25 @@ Once installed, the integration will automatically maintain its version informat
 
 1. Go to Settings > Devices & Services
 2. Click "Add Integration" and search for "AI Entity Renamer"
-3. Follow the configuration steps to add your OpenAI API key
+3. Follow the configuration steps to add your API key
+
+The integration works with OpenAI out of the box, and with any OpenAI-compatible provider by changing the base URL:
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| API Key | *(required)* | Your API key for the chosen provider |
+| API Base URL | `https://api.openai.com/v1` | Use `https://openrouter.ai/api/v1` for OpenRouter |
+| Model | `gpt-4` | Any model supported by your provider |
+
+### Using OpenRouter (Claude, Gemini, and more)
+
+[OpenRouter](https://openrouter.ai/) exposes hundreds of models (Anthropic Claude, Google Gemini, Meta Llama, ...) through an OpenAI-compatible API:
+
+1. Create an API key at [openrouter.ai/keys](https://openrouter.ai/keys)
+2. Set **API Base URL** to `https://openrouter.ai/api/v1`
+3. Set **Model** to any OpenRouter model ID, e.g. `anthropic/claude-sonnet-4.5`, `google/gemini-2.5-flash`, or `openai/gpt-4o`
+
+Existing installations can change provider and model at any time via the integration's **Configure** button.
 
 ## Usage
 
@@ -65,11 +83,11 @@ Once installed, the integration will automatically maintain its version informat
 ## Requirements
 
 - Home Assistant 2023.3.0 or newer
-- An OpenAI API key
+- An API key for OpenAI or an OpenAI-compatible provider (e.g. OpenRouter)
 
 ## Privacy
 
-This integration sends entity information (entity ID, current name, device name, and area name) to OpenAI to generate name suggestions. No other data from your Home Assistant instance is shared.
+This integration sends entity information (entity ID, current name, device name, and area name) to the configured AI provider (OpenAI by default) to generate name suggestions. No other data from your Home Assistant instance is shared.
 
 ## Contributing
 

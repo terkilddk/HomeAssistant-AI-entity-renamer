@@ -4,7 +4,7 @@ from setuptools import find_packages, setup
 
 setup(
     name="ai_entity_renamer",
-    version="1.0.0",
+    version="1.1.0",
     description="AI Entity Renamer integration for Home Assistant",
     author="terkilddk",
     author_email="example@example.com",

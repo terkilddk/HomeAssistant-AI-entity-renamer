@@ -14,7 +14,15 @@ import homeassistant.helpers.entity_registry as er
 from homeassistant.helpers.area_registry import async_get as async_get_area_registry
 import json
 
-from .const import DOMAIN, VERSION
+from .const import (
+    CONF_API_KEY,
+    CONF_BASE_URL,
+    CONF_MODEL,
+    DEFAULT_BASE_URL,
+    DEFAULT_MODEL,
+    DOMAIN,
+    VERSION,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -189,14 +197,21 @@ class OpenAISuggestionsView(HomeAssistantView):
                     status_code=400
                 )
             
-            api_key = config_entries[0].data.get("api_key")
+            # Options (from the "Configure" dialog) override the initial setup data
+            entry = config_entries[0]
+            conf = {**entry.data, **entry.options}
+
+            api_key = conf.get(CONF_API_KEY)
             if not api_key:
                 return self.json(
-                    {"success": False, "error": "OpenAI API key not configured"}, 
+                    {"success": False, "error": "API key not configured"},
                     status_code=400
                 )
-            
-            client = openai.OpenAI(api_key=api_key)
+
+            base_url = conf.get(CONF_BASE_URL) or DEFAULT_BASE_URL
+            model = conf.get(CONF_MODEL) or DEFAULT_MODEL
+
+            client = openai.OpenAI(api_key=api_key, base_url=base_url)
             
             # Prepare the prompt
             prompt = "Suggest better, more descriptive names for the following Home Assistant entities. "
@@ -212,7 +227,7 @@ class OpenAISuggestionsView(HomeAssistantView):
             # Call OpenAI API
             response = await hass.async_add_executor_job(
                 lambda: client.chat.completions.create(
-                    model="gpt-4",
+                    model=model,
                     messages=[
                         {"role": "system", "content": "You are a helpful assistant that suggests clear, concise names for Home Assistant entities."},
                         {"role": "user", "content": prompt}
