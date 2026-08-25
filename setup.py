@@ -8,7 +8,7 @@ setup(
     description="AI Entity Renamer integration for Home Assistant",
     author="terkilddk",
     author_email="example@example.com",
-    url="https://github.com/terkilddk/AI-entity-renamer",
+    url="https://github.com/terkilddk/HomeAssistant-AI-entity-renamer",
     packages=find_packages(),
     install_requires=["openai>=1.0.0"],
     classifiers=[

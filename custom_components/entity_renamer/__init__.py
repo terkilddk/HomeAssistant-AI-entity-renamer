@@ -5,6 +5,7 @@ import voluptuous as vol
 from homeassistant.components import frontend
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import Unauthorized
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.components.http import HomeAssistantView, StaticPathConfig
@@ -86,6 +87,8 @@ class EntityListView(HomeAssistantView):
 
     async def get(self, request):
         """Handle GET request for entity list."""
+        if not request["hass_user"].is_admin:
+            raise Unauthorized()
         hass = request.app["hass"]
         registry = er.async_get(hass)
         
@@ -129,9 +132,11 @@ class RenameEntityView(HomeAssistantView):
 
     async def post(self, request):
         """Handle POST request for renaming entities."""
+        if not request["hass_user"].is_admin:
+            raise Unauthorized()
         hass = request.app["hass"]
         data = await request.json()
-        
+
         entity_id = data.get("entity_id")
         new_name = data.get("new_name")
         
@@ -148,7 +153,7 @@ class RenameEntityView(HomeAssistantView):
         except Exception as e:
             _LOGGER.error("Error renaming entity: %s", e)
             return self.json(
-                {"success": False, "error": str(e)}, 
+                {"success": False, "error": "Failed to rename entity"},
                 status_code=500
             )
 
@@ -160,9 +165,11 @@ class OpenAISuggestionsView(HomeAssistantView):
 
     async def post(self, request):
         """Handle POST request for OpenAI suggestions."""
+        if not request["hass_user"].is_admin:
+            raise Unauthorized()
         hass = request.app["hass"]
         data = await request.json()
-        
+
         entities = data.get("entities", [])
         
         if not entities:
@@ -256,7 +263,7 @@ class OpenAISuggestionsView(HomeAssistantView):
         except Exception as e:
             _LOGGER.error("Error getting suggestions: %s", e)
             return self.json(
-                {"success": False, "error": str(e)}, 
+                {"success": False, "error": "Failed to get suggestions"},
                 status_code=500
             )
 
