@@ -9,4 +9,4 @@ pylint>=2.17.0
 mypy>=1.0.0
 
 # Runtime dependencies
-openai>=1.0.0
+openai>=3.3.1
